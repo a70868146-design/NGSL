@@ -1,0 +1,46 @@
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --line:#e6e8ec; --txt:#1f2329;
+  --sub:#646a73; --accent:#2563eb; --tr:#8a9099; --old:#b8860b;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{
+  background:var(--bg); color:var(--txt); max-width:480px; margin:0 auto; min-height:100vh;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Helvetica Neue",Arial,sans-serif;
+}
+.container{padding:16px 16px 30px;}
+
+.page-header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:18px;}
+.page-header h1{font-size:20px;}
+.page-header h2{font-size:17px;flex:1;}
+.page-header .sub{font-size:12px;color:var(--sub);margin-top:3px;}
+
+.btn-toggle,.btn-back,.btn-sentence{
+  border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 12px;
+  font-size:13px;color:var(--txt);cursor:pointer;white-space:nowrap;
+}
+.btn-back{color:var(--accent);border-color:transparent;background:none;}
+.btn-sentence{background:#f7f8fa;color:var(--sub);}
+.btn-toggle:active,.btn-sentence:active{background:#f0f2f5;}
+
+/* 目录卡片 */
+.passage-list{display:grid;gap:12px;}
+.passage-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px;cursor:pointer;}
+.passage-card:active{background:#f7f8fa;}
+.card-title{font-size:16px;font-weight:600;}
+.card-meta{font-size:12px;color:var(--sub);margin-top:6px;display:flex;gap:10px;flex-wrap:wrap;}
+.tag{font-size:11px;border-radius:8px;padding:2px 8px;background:#eef3ff;color:var(--accent);}
+.tag.old{background:#fdf3e3;color:var(--old);}
+
+/* 阅读页句子 */
+.sentence-item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 12px;margin-bottom:12px;}
+.word-row{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:flex-start;}
+.cell{min-width:44px;}
+.en{font-size:18px;font-weight:600;cursor:pointer;padding:2px 4px;border-radius:6px;line-height:1.4;}
+.en:active{background:#e8f0fe;}
+.en.say{color:var(--accent);}
+.cn{font-size:13px;margin-top:3px;line-height:1.3;}
+.tr{font-size:11px;color:var(--tr);margin-top:2px;line-height:1.3;}
+.tr.hide{display:none;}
+.speak-all{margin-left:auto;align-self:flex-start;}
+
+.page-footer{margin-top:24px;font-size:11px;color:var(--sub);text-align:center;}
