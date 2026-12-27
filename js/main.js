@@ -1,11 +1,11 @@
 /* ============================================================
- * NGSL 2809 短文背诵 · 交互逻辑
+ * NGSL 2809 全量词库 · 交互逻辑
  *  - 首页篇章目录
  *  - 点击单词朗读 / 整句连读
- *  - 音译开关（支持语音时默认隐藏）
+ *  - 音标开关（支持语音时默认隐藏）
  * ============================================================ */
 
-// 语音能力检测：支持语音则音译默认隐藏，不支持则默认显示
+// 语音能力检测：支持语音则音标默认隐藏，不支持则默认显示
 const speechOK = ("speechSynthesis" in window);
 let showTranslit = !speechOK;
 
@@ -19,16 +19,16 @@ function speakText(text) {
   speechSynthesis.speak(u);
 }
 
-/* ---------- 音译开关 ---------- */
+/* ---------- 音标开关 ---------- */
 function toggleTranslit() {
   showTranslit = !showTranslit;
   document.querySelectorAll(".tr").forEach(el => el.classList.toggle("hide", !showTranslit));
-  document.querySelectorAll("#transToggle").forEach(b => b.textContent = "音译：" + (showTranslit ? "开" : "关"));
+  document.querySelectorAll("#transToggle").forEach(b => b.textContent = "音标：" + (showTranslit ? "开" : "关"));
 }
 
 function initToggleButton() {
   document.querySelectorAll("#transToggle").forEach(b => {
-    b.textContent = "音译：" + (showTranslit ? "开" : "关");
+    b.textContent = "音标：" + (showTranslit ? "开" : "关");
     b.onclick = toggleTranslit;
   });
 }
@@ -40,17 +40,12 @@ function renderIndex() {
   box.innerHTML = "";
 
   passageData.forEach(p => {
-    let nw = 0, od = 0;
-    p.sentences.forEach(s => s.words.forEach(w => (w.type === "new" ? nw++ : od++)));
-
     const card = document.createElement("div");
     card.className = "passage-card";
     card.innerHTML =
       '<div class="card-title">' + p.title + "</div>" +
       '<div class="card-meta">' +
-        "<span>" + p.sentences.length + " 句</span>" +
-        '<span class="tag">新词 ' + nw + "</span>" +
-        '<span class="tag old">复习词 ' + od + "</span>" +
+        "<span>" + p.sentences.length + " 词</span>" +
       "</div>";
     card.onclick = () => { window.location.href = "passage.html?id=" + p.id; };
     box.appendChild(card);
@@ -104,7 +99,7 @@ function renderPassage() {
     // 整句连读按钮
     const all = document.createElement("div");
     all.className = "speak-all";
-    all.innerHTML = '<button class="btn-sentence">🔊 整句</button>';
+    all.innerHTML = '<button class="btn-sentence">🔊 朗读</button>';
     all.onclick = () => speakText(sent.words.map(w => w.en).join(" "));
     row.appendChild(all);
 
